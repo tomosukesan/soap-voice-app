@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音声入力SOAPノート</title>
+    <!-- 読みやすいGoogleフォントを読み込み -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>🎙 音声入力SOAPノート</h1>
+        <p>話しかけるだけで、簡単にSOAP記録を作成できます</p>
+    </header>
+
+    <main class="app-container">
+        <!-- 録音・操作コントロール -->
+        <section class="controls glass-panel">
+            <div class="button-group">
+                <button id="start-btn" class="btn btn-primary" onclick="startRecording()">
+                    🎤 録音開始
+                </button>
+                <button id="stop-btn" class="btn btn-danger" onclick="stopRecording()" disabled>
+                    ⏹ 録音停止
+                </button>
+            </div>
+            <div class="realtime-status">
+                <span class="status-indicator" id="status-indicator">待機中</span>
+                <p id="realtime-text" class="interim-text">※ここに音声認識中の一時テキストがリアルタイム表示されます</p>
+            </div>
+        </section>
+
+        <!-- 認識テキスト全体表示エリア -->
+        <section class="full-text-section glass-panel">
+            <div class="section-header">
+                <h2>📝 認識テキスト全体</h2>
+                <button id="convert-btn" class="btn btn-accent" onclick="convertToSOAP()">
+                    ✨ SOAP変換
+                </button>
+            </div>
+            <textarea id="full-text" placeholder="ここに録音内容の全体が蓄積されます。手動で修正・追記も可能です。" rows="6"></textarea>
+        </section>
+
+        <!-- SOAP表示のカードエリア -->
+        <section class="soap-grid">
+            <div class="soap-card card-s">
+                <h3>S (主観的情報)</h3>
+                <ul id="soap-S"><li>変換結果がここに表示されます</li></ul>
+            </div>
+            <div class="soap-card card-o">
+                <h3>O (客観的情報)</h3>
+                <ul id="soap-O"><li>変換結果がここに表示されます</li></ul>
+            </div>
+            <div class="soap-card card-a">
+                <h3>A (評価)</h3>
+                <ul id="soap-A"><li>変換結果がここに表示されます</li></ul>
+            </div>
+            <div class="soap-card card-p">
+                <h3>P (計画)</h3>
+                <ul id="soap-P"><li>変換結果がここに表示されます</li></ul>
+            </div>
+            <div class="soap-card card-u">
+                <h3>未分類</h3>
+                <ul id="soap-U"><li>振り分けられなかった内容</li></ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
